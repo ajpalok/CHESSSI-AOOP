@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.chesssi.controller.LoadGameController"
+            stylesheets="@../styles/chess-style.css"
+            styleClass="root">
+    
+    <center>
+        <VBox spacing="25" alignment="CENTER" styleClass="load-container">
+            <padding>
+                <Insets top="30" right="50" bottom="30" left="50"/>
+            </padding>
+            
+            <Label text="Load Saved Game" styleClass="page-title">
+                <font>
+                    <Font name="Arial Bold" size="48"/>
+                </font>
+            </Label>
+            
+            <!-- Games List -->
+            <VBox spacing="15" styleClass="card" maxWidth="700" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="20" right="30" bottom="20" left="30"/>
+                </padding>
+                
+                <Label text="Saved Games" styleClass="section-title">
+                    <font>
+                        <Font name="Arial Bold" size="20"/>
+                    </font>
+                </Label>
+                
+                <ListView fx:id="gamesList" styleClass="games-list" 
+                         VBox.vgrow="ALWAYS" prefHeight="400">
+                </ListView>
+            </VBox>
+            
+            <!-- Action Buttons -->
+            <HBox spacing="15" alignment="CENTER">
+                <Button fx:id="backButton" text="Back" 
+                        onAction="#onBack" 
+                        styleClass="btn,btn-secondary,btn-lg"
+                        prefWidth="150" prefHeight="50">
+                    <font>
+                        <Font size="18"/>
+                    </font>
+                </Button>
+                
+                <Button fx:id="deleteButton" text="Delete" 
+                        onAction="#onDeleteGame" 
+                        styleClass="btn,btn-danger,btn-lg"
+                        prefWidth="150" prefHeight="50">
+                    <font>
+                        <Font size="18"/>
+                    </font>
+                </Button>
+                
+                <Button fx:id="loadButton" text="Load Game" 
+                        onAction="#onLoadGame" 
+                        styleClass="btn,btn-success,btn-lg"
+                        prefWidth="200" prefHeight="50">
+                    <font>
+                        <Font size="18"/>
+                    </font>
+                </Button>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,15 @@
+package com.chesssi.model;
+
+public enum GameStatus {
+    IN_PROGRESS,
+    CHECKMATE_WHITE,
+    CHECKMATE_BLACK,
+    STALEMATE,
+    DRAW_BY_AGREEMENT,
+    DRAW_BY_REPETITION,
+    DRAW_BY_50_MOVE_RULE,
+    RESIGNED_WHITE,
+    RESIGNED_BLACK,
+    TIME_OUT_WHITE,
+    TIME_OUT_BLACK
+}

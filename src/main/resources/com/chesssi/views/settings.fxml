@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.chesssi.controller.SettingsController"
+            stylesheets="@../styles/chess-style.css"
+            styleClass="root">
+    
+    <center>
+        <VBox spacing="25" styleClass="settings-container">
+            <padding>
+                <Insets top="30" right="50" bottom="30" left="50"/>
+            </padding>
+            
+            <Label text="Settings" styleClass="page-title">
+                <font>
+                    <Font name="Arial Bold" size="48"/>
+                </font>
+            </Label>
+            
+            <ScrollPane fitToWidth="true" styleClass="settings-scroll">
+                <VBox spacing="20" maxWidth="800">
+                    
+                    <!-- Animation Settings -->
+                    <VBox spacing="15" styleClass="card">
+                        <padding>
+                            <Insets top="20" right="30" bottom="20" left="30"/>
+                        </padding>
+                        
+                        <Label text="Animation" styleClass="section-title">
+                            <font>
+                                <Font name="Arial Bold" size="20"/>
+                            </font>
+                        </Label>
+                        
+                        <VBox spacing="10">
+                            <Label fx:id="animationSpeedLabel" text="500 ms" styleClass="setting-value">
+                                <font>
+                                    <Font size="16"/>
+                                </font>
+                            </Label>
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Label text="Animation Speed:" minWidth="150">
+                                    <font>
+                                        <Font size="16"/>
+                                    </font>
+                                </Label>
+                                <Slider fx:id="animationSpeedSlider" min="100" max="1000" 
+                                       styleClass="custom-slider" prefWidth="300"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                    
+                    <!-- Board Colors -->
+                    <VBox spacing="15" styleClass="card">
+                        <padding>
+                            <Insets top="20" right="30" bottom="20" left="30"/>
+                        </padding>
+                        
+                        <Label text="Board Appearance" styleClass="section-title">
+                            <font>
+                                <Font name="Arial Bold" size="20"/>
+                            </font>
+                        </Label>
+                        
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Light Squares:" minWidth="150">
+                                <font>
+                                    <Font size="16"/>
+                                </font>
+                            </Label>
+                            <ColorPicker fx:id="lightSquareColorPicker" styleClass="color-picker"/>
+                        </HBox>
+                        
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Dark Squares:" minWidth="150">
+                                <font>
+                                    <Font size="16"/>
+                                </font>
+                            </Label>
+                            <ColorPicker fx:id="darkSquareColorPicker" styleClass="color-picker"/>
+                        </HBox>
+                        
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Highlight Color:" minWidth="150">
+                                <font>
+                                    <Font size="16"/>
+                                </font>
+                            </Label>
+                            <ColorPicker fx:id="highlightColorPicker" styleClass="color-picker"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- Display Options -->
+                    <VBox spacing="15" styleClass="card">
+                        <padding>
+                            <Insets top="20" right="30" bottom="20" left="30"/>
+                        </padding>
+                        
+                        <Label text="Display Options" styleClass="section-title">
+                            <font>
+                                <Font name="Arial Bold" size="20"/>
+                            </font>
+                        </Label>
+                        
+                        <CheckBox fx:id="showValidMovesCheck" text="Show valid move indicators" 
+                                 styleClass="custom-checkbox">
+                            <font>
+                                <Font size="16"/>
+                            </font>
+                        </CheckBox>
+                        
+                        <CheckBox fx:id="showCoordinatesCheck" text="Show board coordinates" 
+                                 styleClass="custom-checkbox">
+                            <font>
+                                <Font size="16"/>
+                            </font>
+                        </CheckBox>
+                        
+                        <CheckBox fx:id="soundEnabledCheck" text="Enable sound effects" 
+                                 styleClass="custom-checkbox">
+                            <font>
+                                <Font size="16"/>
+                            </font>
+                        </CheckBox>
+                    </VBox>
+                    
+                    <!-- Default Time Control -->
+                    <VBox spacing="15" styleClass="card">
+                        <padding>
+                            <Insets top="20" right="30" bottom="20" left="30"/>
+                        </padding>
+                        
+                        <Label text="Game Defaults" styleClass="section-title">
+                            <font>
+                                <Font name="Arial Bold" size="20"/>
+                            </font>
+                        </Label>
+                        
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Default Time Control:" minWidth="180">
+                                <font>
+                                    <Font size="16"/>
+                                </font>
+                            </Label>
+                            <ComboBox fx:id="defaultTimeControl" prefWidth="200" styleClass="custom-combo"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            
+            <!-- Action Buttons -->
+            <HBox spacing="15" alignment="CENTER">
+                <Button fx:id="resetButton" text="Reset to Defaults" 
+                        onAction="#onReset" 
+                        styleClass="btn,btn-warning,btn-lg"
+                        prefWidth="180" prefHeight="45">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Button>
+                
+                <Button fx:id="cancelButton" text="Cancel" 
+                        onAction="#onCancel" 
+                        styleClass="btn,btn-secondary,btn-lg"
+                        prefWidth="150" prefHeight="45">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Button>
+                
+                <Button fx:id="saveButton" text="Save Settings" 
+                        onAction="#onSave" 
+                        styleClass="btn,btn-success,btn-lg"
+                        prefWidth="180" prefHeight="45">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Button>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

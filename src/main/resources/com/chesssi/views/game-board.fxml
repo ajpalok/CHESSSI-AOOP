@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.chesssi.controller.GameBoardController"
+            stylesheets="@../styles/chess-style.css"
+            styleClass="root">
+    
+    <top>
+        <!-- Status Bar -->
+        <HBox styleClass="status-bar" alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <Label fx:id="statusLabel" text="White to move" styleClass="status-label">
+                <font>
+                    <Font name="Arial Bold" size="20"/>
+                </font>
+            </Label>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button fx:id="menuButton" text="Menu" 
+                    onAction="#onMenu" 
+                    styleClass="btn,btn-secondary"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <HBox spacing="20" alignment="CENTER" styleClass="game-container">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <!-- Left Panel - Black Captured Pieces -->
+            <VBox spacing="15" styleClass="side-panel" minWidth="150">
+                <padding>
+                    <Insets top="20" right="15" bottom="20" left="15"/>
+                </padding>
+                
+                <Label text="Black Timer" styleClass="timer-label">
+                    <font>
+                        <Font name="Arial Bold" size="16"/>
+                    </font>
+                </Label>
+                
+                <Label fx:id="blackTimerLabel" text="10:00" styleClass="timer-display">
+                    <font>
+                        <Font name="Digital-7 Mono" size="32"/>
+                    </font>
+                </Label>
+                
+                <Separator/>
+                
+                <Label text="Captured by White" styleClass="captured-label">
+                    <font>
+                        <Font name="Arial" size="14"/>
+                    </font>
+                </Label>
+                
+                <ScrollPane fitToWidth="true" styleClass="captured-scroll">
+                    <VBox fx:id="blackCapturedBox" spacing="5" styleClass="captured-box"/>
+                </ScrollPane>
+            </VBox>
+            
+            <!-- Center - Chess Board -->
+            <VBox alignment="CENTER" spacing="10">
+                <GridPane fx:id="chessBoard" styleClass="chess-board" 
+                         hgap="0" vgap="0" alignment="CENTER">
+                </GridPane>
+            </VBox>
+            
+            <!-- Right Panel - White Captured Pieces and Controls -->
+            <VBox spacing="15" styleClass="side-panel" minWidth="150">
+                <padding>
+                    <Insets top="20" right="15" bottom="20" left="15"/>
+                </padding>
+                
+                <Label text="White Timer" styleClass="timer-label">
+                    <font>
+                        <Font name="Arial Bold" size="16"/>
+                    </font>
+                </Label>
+                
+                <Label fx:id="whiteTimerLabel" text="10:00" styleClass="timer-display">
+                    <font>
+                        <Font name="Digital-7 Mono" size="32"/>
+                    </font>
+                </Label>
+                
+                <Separator/>
+                
+                <Label text="Captured by Black" styleClass="captured-label">
+                    <font>
+                        <Font name="Arial" size="14"/>
+                    </font>
+                </Label>
+                
+                <ScrollPane fitToWidth="true" styleClass="captured-scroll">
+                    <VBox fx:id="whiteCapturedBox" spacing="5" styleClass="captured-box"/>
+                </ScrollPane>
+                
+                <Region VBox.vgrow="ALWAYS"/>
+                
+                <!-- Game Controls -->
+                <VBox spacing="10">
+                    <Button fx:id="saveButton" text="Save Game" 
+                            onAction="#onSaveGame" 
+                            styleClass="btn,btn-primary"
+                            maxWidth="Infinity">
+                        <font>
+                            <Font size="14"/>
+                        </font>
+                    </Button>
+                    
+                    <Button fx:id="drawButton" text="Offer Draw" 
+                            onAction="#onDraw" 
+                            styleClass="btn,btn-warning"
+                            maxWidth="Infinity">
+                        <font>
+                            <Font size="14"/>
+                        </font>
+                    </Button>
+                    
+                    <Button fx:id="resignButton" text="Resign" 
+                            onAction="#onResign" 
+                            styleClass="btn,btn-danger"
+                            maxWidth="Infinity">
+                        <font>
+                            <Font size="14"/>
+                        </font>
+                    </Button>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

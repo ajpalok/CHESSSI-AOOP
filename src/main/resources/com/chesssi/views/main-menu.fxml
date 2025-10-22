@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.chesssi.controller.MainMenuController"
+            stylesheets="@../styles/chess-style.css"
+            styleClass="root">
+    
+    <center>
+        <VBox alignment="CENTER" spacing="30" styleClass="menu-container">
+            <padding>
+                <Insets top="50" right="50" bottom="50" left="50"/>
+            </padding>
+            
+            <!-- Logo -->
+            <StackPane>
+                <VBox alignment="CENTER" spacing="10">
+                    <!-- Logo image -->
+                    <ImageView fitWidth="150" fitHeight="150" preserveRatio="true">
+                        <image>
+                            <Image url="@../imgs/logo/CHESSSI.png"/>
+                        </image>
+                    </ImageView>
+                    
+                    <!-- Title -->
+                    <Label text="CHESSSI" styleClass="title">
+                        <font>
+                            <Font name="Arial Bold" size="72"/>
+                        </font>
+                    </Label>
+                    
+                    <Label text="Chess Game with AI" styleClass="subtitle">
+                        <font>
+                            <Font name="Arial" size="24"/>
+                        </font>
+                    </Label>
+                </VBox>
+            </StackPane>
+            
+            <Region VBox.vgrow="SOMETIMES" minHeight="30"/>
+            
+            <!-- Menu Buttons -->
+            <VBox spacing="20" alignment="CENTER" maxWidth="400">
+                <Button fx:id="newGameButton" text="New Game" 
+                        onAction="#onNewGame" 
+                        styleClass="btn,btn-primary,btn-lg,menu-button"
+                        maxWidth="Infinity" prefHeight="60">
+                    <font>
+                        <Font size="20"/>
+                    </font>
+                </Button>
+                
+                <Button fx:id="loadGameButton" text="Load Game" 
+                        onAction="#onLoadGame" 
+                        styleClass="btn,btn-success,btn-lg,menu-button"
+                        maxWidth="Infinity" prefHeight="60">
+                    <font>
+                        <Font size="20"/>
+                    </font>
+                </Button>
+                
+                <Button fx:id="settingsButton" text="Settings" 
+                        onAction="#onSettings" 
+                        styleClass="btn,btn-info,btn-lg,menu-button"
+                        maxWidth="Infinity" prefHeight="60">
+                    <font>
+                        <Font size="20"/>
+                    </font>
+                </Button>
+                
+                <Button fx:id="statsButton" text="Statistics" 
+                        onAction="#onStats" 
+                        styleClass="btn,btn-warning,btn-lg,menu-button"
+                        maxWidth="Infinity" prefHeight="60">
+                    <font>
+                        <Font size="20"/>
+                    </font>
+                </Button>
+                
+                <Button fx:id="exitButton" text="Exit" 
+                        onAction="#onExit" 
+                        styleClass="btn,btn-danger,btn-lg,menu-button"
+                        maxWidth="Infinity" prefHeight="60">
+                    <font>
+                        <Font size="20"/>
+                    </font>
+                </Button>
+            </VBox>
+            
+            <Region VBox.vgrow="SOMETIMES"/>
+            
+            <Label text="© 2025 CHESSSI - Powered by Stockfish" styleClass="footer-text">
+                <font>
+                    <Font size="12"/>
+                </font>
+            </Label>
+        </VBox>
+    </center>
+</BorderPane>

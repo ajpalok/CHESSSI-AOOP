@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chesssi.controller.GameEndController"
+            fitToWidth="true" styleClass="scroll-pane">
+    
+<VBox alignment="CENTER" spacing="20" styleClass="root-container">
+    
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+    
+    <!-- Title -->
+    <Label fx:id="titleLabel" styleClass="title-label" text="Game Over">
+        <font>
+            <Font name="System Bold" size="42"/>
+        </font>
+    </Label>
+    
+    <!-- Result Icon and Message -->
+    <VBox alignment="CENTER" spacing="10">
+        <Label fx:id="resultIconLabel" styleClass="result-icon">
+            <font>
+                <Font size="60"/>
+            </font>
+        </Label>
+        <Label fx:id="resultMessageLabel" styleClass="result-message" text="Result Message">
+            <font>
+                <Font size="20"/>
+            </font>
+        </Label>
+    </VBox>
+    
+    <!-- Game Statistics -->
+    <GridPane hgap="30" vgap="10" alignment="CENTER" styleClass="stats-panel">
+        <padding>
+            <Insets top="15" right="25" bottom="15" left="25"/>
+        </padding>
+        
+        <Label text="Player Color:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="stat-label">
+            <font><Font size="14"/></font>
+        </Label>
+        <Label fx:id="playerColorLabel" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="stat-value">
+            <font><Font size="14" name="System Bold"/></font>
+        </Label>
+        
+        <Label text="Total Moves:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="stat-label">
+            <font><Font size="14"/></font>
+        </Label>
+        <Label fx:id="totalMovesLabel" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="stat-value">
+            <font><Font size="14" name="System Bold"/></font>
+        </Label>
+        
+        <Label text="Game Duration:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="stat-label">
+            <font><Font size="14"/></font>
+        </Label>
+        <Label fx:id="gameDurationLabel" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="stat-value">
+            <font><Font size="14" name="System Bold"/></font>
+        </Label>
+        
+        <Label text="Engine Level:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="stat-label">
+            <font><Font size="14"/></font>
+        </Label>
+        <Label fx:id="engineLevelLabel" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="stat-value">
+            <font><Font size="14" name="System Bold"/></font>
+        </Label>
+    </GridPane>
+    
+    <!-- User Overall Statistics -->
+    <VBox alignment="CENTER" spacing="8" styleClass="user-stats-panel">
+        <padding>
+            <Insets top="15" right="25" bottom="15" left="25"/>
+        </padding>
+        
+        <Label text="Your Overall Statistics" styleClass="section-title">
+            <font><Font size="18" name="System Bold"/></font>
+        </Label>
+        
+        <HBox spacing="30" alignment="CENTER">
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="Total Games" styleClass="stat-label">
+                    <font><Font size="12"/></font>
+                </Label>
+                <Label fx:id="userTotalGamesLabel" styleClass="stat-value-large">
+                    <font><Font size="24" name="System Bold"/></font>
+                </Label>
+            </VBox>
+            
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="Wins" styleClass="stat-label stat-win">
+                    <font><Font size="12"/></font>
+                </Label>
+                <Label fx:id="userWinsLabel" styleClass="stat-value-large stat-win">
+                    <font><Font size="24" name="System Bold"/></font>
+                </Label>
+            </VBox>
+            
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="Draws" styleClass="stat-label">
+                    <font><Font size="12"/></font>
+                </Label>
+                <Label fx:id="userDrawsLabel" styleClass="stat-value-large">
+                    <font><Font size="24" name="System Bold"/></font>
+                </Label>
+            </VBox>
+            
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="Losses" styleClass="stat-label stat-loss">
+                    <font><Font size="12"/></font>
+                </Label>
+                <Label fx:id="userLossesLabel" styleClass="stat-value-large stat-loss">
+                    <font><Font size="24" name="System Bold"/></font>
+                </Label>
+            </VBox>
+            
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="Win Rate" styleClass="stat-label">
+                    <font><Font size="12"/></font>
+                </Label>
+                <Label fx:id="userWinRateLabel" styleClass="stat-value-large">
+                    <font><Font size="24" name="System Bold"/></font>
+                </Label>
+            </VBox>
+        </HBox>
+    </VBox>
+    
+    <!-- Buttons -->
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="New Game" onAction="#onNewGame" styleClass="btn, btn-primary" prefWidth="140">
+            <font><Font size="14"/></font>
+        </Button>
+        <Button text="View Statistics" onAction="#onViewStats" styleClass="btn, btn-info" prefWidth="140">
+            <font><Font size="14"/></font>
+        </Button>
+        <Button text="Main Menu" onAction="#onMainMenu" styleClass="btn, btn-secondary" prefWidth="140">
+            <font><Font size="14"/></font>
+        </Button>
+    </HBox>
+</VBox>
+
+</ScrollPane>

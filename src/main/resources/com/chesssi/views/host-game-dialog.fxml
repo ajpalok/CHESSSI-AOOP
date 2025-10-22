@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="20" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.chesssi.controller.HostGameController"
+      style="-fx-background-color: #F4F1DE; -fx-padding: 30;" prefWidth="400">
+    
+    <!-- Title -->
+    <Label text="Host New Game" textFill="#3D405B" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    
+    <!-- Game Code Display -->
+    <VBox alignment="CENTER" spacing="10" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);">
+        <Label text="Game Code" textFill="#3D405B" style="-fx-font-size: 14px;"/>
+        <HBox alignment="CENTER" spacing="10">
+            <Label fx:id="gameCodeLabel" text="------" textFill="#E07A5F" 
+                   style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-font-family: monospace;"/>
+            <Button text="📋" onAction="#onCopyCode" 
+                    style="-fx-background-color: #F2CC8F; -fx-text-fill: #3D405B; -fx-font-size: 18px; -fx-padding: 8 15; -fx-background-radius: 5; -fx-cursor: hand;"/>
+        </HBox>
+        <Label text="Share this code with your opponent" textFill="#3D405B" style="-fx-font-size: 12px; -fx-font-style: italic;"/>
+    </VBox>
+    
+    <!-- Time Control Selection -->
+    <VBox alignment="CENTER" spacing="10" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);">
+        <Label text="Time Control" textFill="#3D405B" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <VBox spacing="8">
+            <RadioButton fx:id="time5" text="5 minutes" style="-fx-font-size: 14px;">
+                <toggleGroup>
+                    <ToggleGroup fx:id="timeControlGroup"/>
+                </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="time10" text="10 minutes" toggleGroup="$timeControlGroup" selected="true" style="-fx-font-size: 14px;"/>
+            <RadioButton fx:id="time15" text="15 minutes" toggleGroup="$timeControlGroup" style="-fx-font-size: 14px;"/>
+            <RadioButton fx:id="time30" text="30 minutes" toggleGroup="$timeControlGroup" style="-fx-font-size: 14px;"/>
+            <RadioButton fx:id="timeUnlimited" text="No limit" toggleGroup="$timeControlGroup" style="-fx-font-size: 14px;"/>
+        </VBox>
+    </VBox>
+    
+    <!-- Waiting Status -->
+    <VBox alignment="CENTER" spacing="10">
+        <ProgressIndicator fx:id="waitingIndicator" prefWidth="50" prefHeight="50"/>
+        <Label fx:id="statusLabel" text="Waiting for opponent..." textFill="#3D405B" style="-fx-font-size: 14px;"/>
+    </VBox>
+    
+    <!-- Cancel Button -->
+    <Button text="Cancel" onAction="#onCancel"
+            style="-fx-background-color: #3D405B; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 30; -fx-background-radius: 5; -fx-cursor: hand;"/>
+</VBox>

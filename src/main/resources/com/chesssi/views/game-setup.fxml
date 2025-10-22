@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.chesssi.controller.GameSetupController"
+            stylesheets="@../styles/chess-style.css"
+            styleClass="root">
+    
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+        <VBox alignment="CENTER" spacing="25" styleClass="setup-container">
+            <padding>
+                <Insets top="30" right="50" bottom="30" left="50"/>
+            </padding>
+            
+            <Label text="New Game Setup" styleClass="page-title">
+                <font>
+                    <Font name="Arial Bold" size="42"/>
+                </font>
+            </Label>
+            
+            <!-- Game Mode Selection -->
+            <VBox spacing="12" alignment="CENTER_LEFT" styleClass="card" maxWidth="600">
+                <padding>
+                    <Insets top="18" right="25" bottom="18" left="25"/>
+                </padding>
+                
+                <Label text="Game Mode" styleClass="section-title">
+                    <font>
+                        <Font name="Arial Bold" size="18"/>
+                    </font>
+                </Label>
+                
+                <RadioButton fx:id="singlePlayerRadio" text="Single Player (vs Computer)" 
+                            styleClass="custom-radio" selected="true">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </RadioButton>
+                
+                <RadioButton fx:id="multiplayerRadio" text="Multiplayer (Local)" 
+                            styleClass="custom-radio">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </RadioButton>
+                
+                <RadioButton fx:id="networkMultiplayerRadio" text="Multiplayer (Network)" 
+                            styleClass="custom-radio">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </RadioButton>
+            </VBox>
+            
+            <!-- Single Player Options -->
+            <VBox spacing="12" alignment="CENTER_LEFT" styleClass="card" maxWidth="600">
+                <padding>
+                    <Insets top="18" right="25" bottom="18" left="25"/>
+                </padding>
+                
+                <Label text="Player Options" styleClass="section-title">
+                    <font>
+                        <Font name="Arial Bold" size="18"/>
+                    </font>
+                </Label>
+                
+                <!-- Color Selection with Chess Piece Icons -->
+                <VBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="Play as:" minWidth="100">
+                        <font>
+                            <Font size="14"/>
+                        </font>
+                    </Label>
+                    
+                    <HBox spacing="15" alignment="CENTER">
+                        <!-- White Pieces -->
+                        <VBox alignment="CENTER" spacing="8" styleClass="color-choice-button" 
+                              fx:id="whiteChoiceBox" onMouseClicked="#onSelectWhite"
+                              prefWidth="130" prefHeight="130">
+                            <Label text="♔" style="-fx-font-size: 64px; -fx-text-fill: #3D405B;"/>
+                            <Label text="White" styleClass="stat-label">
+                                <font>
+                                    <Font size="14" name="System Bold"/>
+                                </font>
+                            </Label>
+                        </VBox>
+                        
+                        <!-- Black Pieces -->
+                        <VBox alignment="CENTER" spacing="8" styleClass="color-choice-button"
+                              fx:id="blackChoiceBox" onMouseClicked="#onSelectBlack"
+                              prefWidth="130" prefHeight="130">
+                            <Label text="♚" style="-fx-font-size: 64px; -fx-text-fill: #3D405B;"/>
+                            <Label text="Black" styleClass="stat-label">
+                                <font>
+                                    <Font size="14" name="System Bold"/>
+                                </font>
+                            </Label>
+                        </VBox>
+                        
+                        <!-- Random -->
+                        <VBox alignment="CENTER" spacing="8" styleClass="color-choice-button"
+                              fx:id="randomChoiceBox" onMouseClicked="#onSelectRandom"
+                              prefWidth="130" prefHeight="130">
+                            <HBox spacing="0" alignment="CENTER">
+                                <Label text="♔" style="-fx-font-size: 48px; -fx-text-fill: #81B29A;"/>
+                                <Label text="♚" style="-fx-font-size: 48px; -fx-text-fill: #E07A5F;"/>
+                            </HBox>
+                            <Label text="Random" styleClass="stat-label">
+                                <font>
+                                    <Font size="14" name="System Bold"/>
+                                </font>
+                            </Label>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                
+                <VBox spacing="10">
+                    <Label fx:id="engineLevelLabel" text="Engine Level: 10" styleClass="level-label">
+                        <font>
+                            <Font size="14"/>
+                        </font>
+                    </Label>
+                    <Slider fx:id="engineLevelSlider" styleClass="custom-slider"/>
+                </VBox>
+            </VBox>
+            
+            <!-- Time Control -->
+            <VBox spacing="12" alignment="CENTER_LEFT" styleClass="card" maxWidth="600">
+                <padding>
+                    <Insets top="18" right="25" bottom="18" left="25"/>
+                </padding>
+                
+                <Label text="Time Control" styleClass="section-title">
+                    <font>
+                        <Font name="Arial Bold" size="18"/>
+                    </font>
+                </Label>
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Time per player:" minWidth="130">
+                        <font>
+                            <Font size="14"/>
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="timeControlChoice" prefWidth="200" styleClass="custom-combo"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Action Buttons -->
+            <HBox spacing="20" alignment="CENTER">
+                <Button fx:id="backButton" text="Back" 
+                        onAction="#onBack" 
+                        styleClass="btn,btn-secondary,btn-lg"
+                        prefWidth="150" prefHeight="50">
+                    <font>
+                        <Font size="18"/>
+                    </font>
+                </Button>
+                
+                <Button fx:id="startGameButton" text="Start Game" 
+                        onAction="#onStartGame" 
+                        styleClass="btn,btn-success,btn-lg"
+                        prefWidth="200" prefHeight="50">
+                    <font>
+                        <Font size="18"/>
+                    </font>
+                </Button>
+            </HBox>
+        </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
